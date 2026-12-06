@@ -47,6 +47,7 @@ jobs:
       - name: Publicar en GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: v${{ steps.ver.outputs.v }}
           files: |
             dist-installer/LokyControl-Setup-${{ steps.ver.outputs.v }}.exe
             dist-installer/SHA256.txt
