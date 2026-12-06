@@ -107,7 +107,7 @@ try:
 except (OSError, ValueError):
     TOKEN = _new_token()
 
-VEHICLE_TYPES = {"tractor": "Tractor", "harvester": "Cosechadora", "truck": "Camión", "excavator": "Excavadora", "controller": "Mando virtual", "custom": "Personalizado"}
+VEHICLE_TYPES = {"tractor": "Tractor", "harvester": "Cosechadora", "truck": "Camión", "seeder": "Sembradora / Implemento", "trailer": "Remolque / Tolva", "excavator": "Excavadora", "controller": "Mando virtual", "custom": "Personalizado"}
 ACTIONS = {
     "steerLeft": ("Girar a la izquierda", "hold", "Dirección"),
     "steerRight": ("Girar a la derecha", "hold", "Dirección"),
@@ -340,6 +340,8 @@ _COMMON_EXTRA = ["enterExit", "nextVehicle", "cameraSwitch", "aiWorker", "hazard
 DEFAULT_VISIBLE = {
     "tractor": _CORE_ACTIONS + _COMMON_EXTRA + ["foldTool", "allToolsLower"],
     "harvester": _CORE_ACTIONS + _COMMON_EXTRA + ["foldTool", "unload", "pipe", "cover", "tipSide"],
+    "seeder": _CORE_ACTIONS + _COMMON_EXTRA + ["foldTool", "allToolsLower", "allToolsOn", "allToolsFold"],
+    "trailer": _CORE_ACTIONS + _COMMON_EXTRA + ["unload", "unloadGround", "tipSide", "cover", "pipe"],
     "truck": ["steerLeft", "steerRight", "accelerate", "brake", "handbrake", "gearUp", "gearDown", "engine", "horn", "light", "highBeam", "beacon", "indicatorLeft", "indicatorRight", "hazard", "workLightFront", "workLightBack", "cruise", "attach", "enterExit", "nextVehicle", "cameraSwitch", "unload", "tipSide", "cover", "radioToggle", "radioNext"],
     "excavator": ["stickLeft", "stickRight", "trackLeft", "trackRight", "engine", "horn", "light", "beacon", "toolLower", "toolRaise", "attach", "workLightFront", "enterExit", "nextVehicle", "cameraSwitch"],
     "controller": ["padStick", "padStickRight", "dpadUp", "dpadDown", "dpadLeft", "dpadRight", "padA", "padB", "padX", "padY", "padLB", "padRB", "padStart", "padBack", "padL3", "padR3"],
