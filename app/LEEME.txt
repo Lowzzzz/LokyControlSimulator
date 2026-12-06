@@ -1,0 +1,81 @@
+LOKY CONTROL SIMULATOR — FS25
+================================
+
+Requisitos
+- Windows 10/11
+- Python 3 instalado (el lanzador intenta localizarlo aunque no esté en PATH)
+- iPhone o Android conectado a la misma red Wi-Fi que la PC
+
+Inicio
+1. Descomprime la carpeta completa en la PC.
+2. Haz doble clic en INICIAR LOKY.bat.
+3. Si Windows pregunta por Firewall, permite el acceso en redes privadas.
+4. En el panel de la PC, crea o duplica perfiles, elige el tipo de vehículo,
+   activa los botones que quieres mostrar y asigna sus teclas. Pulsa Guardar.
+   Usa “Sincronizar teclas desde FS25” para leer las teclas actuales del juego
+   y guardarlas en el perfil de vehículo seleccionado.
+5. Para pedales progresivos, ejecuta INSTALAR PEDALES.bat y acepta el instalador del mando virtual. Reinicia Loky y FS25; en Opciones > Controles, asigna RT a acelerar y LT a freno/reversa. Las demás acciones siguen usando las teclas de cada perfil.
+6. Escanea el QR de Loky con la cámara del móvil.
+7. Gira el teléfono a horizontal. Añade la página a la pantalla de inicio si quieres
+   abrirla como una app.
+8. Deja FS25 enfocado en la PC y mantén abierta la ventana Servidor Loky.
+
+iPhone: Safari > Compartir > Añadir a pantalla de inicio.
+Android: Chrome > menú ⋮ > Añadir a pantalla de inicio / Instalar.
+
+Panel de configuración
+El panel abre automáticamente en http://127.0.0.1:8765/setup.
+La configuración se guarda en loky-config.json en esta misma carpeta.
+Los perfiles Tractor, Cosechadora, Camión, Excavadora y Mando virtual vienen incluidos. El perfil Mando virtual envía botones XInput reales a FS25: stick izquierdo y cruceta para navegar, stick derecho para mirar, A/B/X/Y, LB/RB, Start y Back. No necesita un mando físico. El perfil Excavadora sigue el preset dual de FS25 con esquema ISO: joystick izquierdo X para giro y Y para brazo secundario; joystick derecho Y para pluma principal y X para cucharón. Con FS25 cerrado, pulsa “Configurar controles ISO en FS25” en el panel de PC: Loky respaldará inputBinding.xml, asignará estos cuatro ejes y quitará la cámara del stick derecho mientras conduces. Abre FS25 y selecciona el perfil Excavadora. Para volver atrás, restaura la copia inputBinding.xml.loky-backup-* creada junto al archivo original.
+Excavadora - conducción: ORUGA IZQ y ORUGA DER son dos palancas independientes (muévelas y cámbiales el tamaño por separado en EDITAR). Ambas hacia arriba = avanzar, ambas hacia abajo = retroceder, una más que la otra = girar, y una arriba y otra abajo = girar sobre el sitio. Al soltarlas vuelven a neutro, salvo que pulses FIJAR bajo la palanca: así queda en su posición y la máquina sigue sola hasta que pulses FIJA otra vez (o STOP). Usan las teclas de Girar izquierda/derecha del perfil (por defecto A y D); si cambiaste esas teclas en FS25, pulsa Sincronizar teclas desde FS25.
+Más botones: ahora hay 41 acciones (entrar/salir, cambiar vehículo y cámara, ayudante IA, luces largas, emergencia, faros de trabajo, plegar, bajar/activar TODOS los implementos, descargar, tubo, lona, lado de descarga, radio, mini mapa, ayuda). En el panel de PC, 'Marcar todo', 'Vaciar todo' y 'Restablecer según el tipo' cambian los botones de un clic. Los botones nuevos se colocan solos en un hueco libre del móvil; muévelos con EDITAR. Algunas teclas son combinaciones (Ctrl+F, Ctrl+I...). Las teclas de las acciones nuevas son las de FS25 por defecto; si las cambiaste, pulsa Sincronizar teclas desde FS25.
+Teclas: Loky usa por defecto las teclas de FS25 (Enter motor, O bocina, H ayudante IA, E entrar/salir, Q acoplar, V subir/bajar implemento, G cambiar implemento, B activar implemento, 3 crucero, Num+/Num- marchas, F luces, Inicio baliza). Para que coincidan EXACTAMENTE con tu juego, usa en el panel 'Sincronizar TODOS los perfiles' (lee tu inputBinding.xml) o 'Teclas por defecto de FS25'. Las teclas van a la ventana que tenga el foco: haz clic dentro de FS25 antes de usar el móvil.
+App del móvil: al abrirla verás la pantalla de inicio de Loky (cuando dice 'Conectado a tu PC' pulsa ENTRAR; activa pantalla completa y mantiene la pantalla encendida). El botón ⚙ de la barra superior abre AJUSTES con las mismas funciones del panel de PC: crear, copiar y borrar perfiles, elegir botones, cambiar teclas, sincronizar con FS25 y GUARDAR. Los cambios se aplican al instante en el mando. Actualizar Loky, cambiar el fondo y ver el QR siguen siendo solo desde la PC por seguridad.
+Puedes crear, copiar o eliminar perfiles guardados y elegir el tipo de vehículo, botones visibles y teclas. En Fondo del móvil puedes elegir una escena incluida o cargar tu imagen PNG, JPG o WebP.
+El mando móvil está diseñado para horizontal: volante virtual analógico a la izquierda,
+pedales abajo y controles circulares a la derecha. Pulsa EDITAR en el móvil para
+arrastrar los controles y abrir EDITAR CONTROLES para seleccionar cada botón, moverlo, cambiar tamaño y opacidad u ocultarlo/mostrarlo. Minimiza el editor para despejar la pantalla. GUARDA el diseño por perfil desde el propio teléfono.
+El botón de ojo dentro del mando activa y desactiva la Vista libre. Con la vista
+activa, arrastra una zona vacía de la pantalla para girar la cámara; los demás
+controles siguen visibles. Puedes mover y ajustar el ojo desde EDITAR CONTROLES.
+El mando móvil comprueba los perfiles guardados
+en la PC cada dos segundos para recibir cambios sin volver a abrirlo. El botón ^
+de la barra superior la oculta y el botón flotante ˅ la vuelve a mostrar. El editor
+también se puede minimizar con — y reabrir con EDITAR CONTROLES.
+
+Actualizaciones
+Desde el panel de PC, selecciona el ZIP completo de una nueva versión, pulsa
+Cargar paquete ZIP y luego Instalar y reiniciar Loky. El actualizador conserva
+loky-config.json (perfiles y posiciones), loky-background.json y tu imagen de fondo personalizada, además de .loky-token (emparejamiento QR).
+
+Notas de uso
+- El teléfono controla la PC mediante entradas de teclado de Windows.
+- El juego debe estar abierto y enfocado para recibir las teclas.
+- Los pedales son ejes analógicos; mantener y deslizar el dedo regula el nivel. Al soltarlo regresan a cero.
+- Las teclas se pueden leer desde la configuración activa de FS25 usando el botón
+  de sincronización del panel de PC. Las acciones que no estén enlazadas se indican
+  en pantalla y se pueden asignar manualmente.
+- Cada máquina o mod puede invertir algunos ejes o usar funciones distintas; ajusta el sentido en Controles de FS25 si hace falta.
+- Si FS25 se ejecuta como administrador, inicia Loky también como administrador.
+- El QR y la conexión son locales; ambos dispositivos deben compartir Wi-Fi.
+- No compartas el QR con personas en quienes no confíes mientras el servidor esté abierto.
+- Para detener el servidor, pulsa Ctrl+C en su ventana.
+
+Resolución de problemas
+- Si el móvil no abre la página: conecta ambos dispositivos a la Wi-Fi principal
+  (no a una red de invitados) y comprueba el acceso de Python en Firewall privado.
+- Si no responde el juego: haz clic en FS25 para enfocarlo y confirma que las mismas
+  teclas están asignadas dentro del juego.
+- Si el puerto 8765 ya está ocupado: cierra la otra aplicación o define la variable
+  LOKY_PORT antes de iniciar app.py; usa ese mismo puerto para abrir /setup.
+
+
+
+
+
+
+
+NOVEDADES (seguridad)
+- Cada móvil nuevo debe ser APROBADO en el panel de la PC (tarjeta "Móviles"). Tras actualizar, vuelve a escanear el QR y aprueba tu móvil.
+- Puedes quitar móviles y regenerar el código QR en cualquier momento.
+- Los datos (perfiles, móviles) se guardan en la carpeta de la app o, en la versión instalada, en %APPDATA%\LokyControl.

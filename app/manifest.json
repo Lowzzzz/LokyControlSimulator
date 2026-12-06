@@ -1,0 +1,11 @@
+{
+  "name": "Loky Control Simulator",
+  "short_name": "Loky Control",
+  "description": "Mando táctil local para Farming Simulator 25",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#101713",
+  "theme_color": "#10211b",
+  "icons": [{"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]
+}

@@ -1,0 +1,30 @@
+LOKY CONTROL SIMULATOR - VERSION DE PRUEBA
+==========================================
+
+Gracias por probarla. Es un mando virtual en el movil para Farming Simulator 25 (FS25).
+
+Necesitas
+- Una PC con Windows 10/11 y FS25 instalado.
+- Python 3 (gratis, python.org). Al instalarlo marca 'Add Python to PATH'.
+- Un movil (iPhone o Android) en la MISMA Wi-Fi que la PC.
+
+Primeros pasos
+1. Descomprime TODA la carpeta (no la uses desde dentro del ZIP).
+2. Doble clic en INICIAR LOKY.bat. Si Windows pregunta por el Firewall, permite redes PRIVADAS.
+3. Se abre el panel de la PC. Pulsa 'Sincronizar TODOS los perfiles' para leer las teclas de TU juego, y luego Guardar.
+4. Escanea el codigo QR del panel con la camara del movil y abre el enlace. Gira el movil a horizontal.
+5. Abre FS25 y haz CLIC dentro de la ventana del juego (las teclas van a la ventana que tenga el foco).
+6. Usa el mando. Para cambiar botones y teclas desde el movil: boton de engranaje en la barra superior.
+
+Opcional: pedales analogicos y perfil Mando virtual
+- Ejecuta INSTALAR PEDALES.bat (necesita internet), acepta el instalador y reinicia Loky y FS25.
+- Si FS25 corre como administrador, abre tambien Loky como administrador.
+
+Que me ayudaria saber (cuentame)
+- Que botones NO hacen nada en el juego y en que vehiculo.
+- Si algun boton hace otra cosa distinta a su nombre.
+- Si algo se ve mal en tu movil (modelo y navegador).
+- Si la excavadora gira al reves o los joysticks se mezclan.
+- Cualquier mensaje de error en la ventana negra del servidor (copialo).
+
+Seguridad: no compartas el codigo QR; da control de teclado a tu PC mientras Loky esta abierto. Cierra la ventana 'Servidor Loky' cuando termines.

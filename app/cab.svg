@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 768" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#94b4c2"/><stop offset=".55" stop-color="#d5c697"/><stop offset="1" stop-color="#ddaa61"/></linearGradient>
+    <linearGradient id="field" x2="0" y2="1"><stop stop-color="#777342"/><stop offset=".45" stop-color="#55472b"/><stop offset="1" stop-color="#29251b"/></linearGradient>
+    <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#161712"/><stop offset=".6" stop-color="#27261d"/><stop offset="1" stop-color="#11130f"/></linearGradient>
+    <linearGradient id="pillar" x2="1" y2="0"><stop stop-color="#171811"/><stop offset=".5" stop-color="#4b4532"/><stop offset=".72" stop-color="#201f18"/><stop offset="1" stop-color="#0b0d0b"/></linearGradient>
+    <linearGradient id="dash" x2="0" y2="1"><stop stop-color="#34352c"/><stop offset=".38" stop-color="#171a16"/><stop offset="1" stop-color="#080a09"/></linearGradient>
+    <linearGradient id="wheel" x2="0" y2="1"><stop stop-color="#252821"/><stop offset="1" stop-color="#090c0a"/></linearGradient>
+    <radialGradient id="glass"><stop stop-color="#fff" stop-opacity=".07"/><stop offset="1" stop-color="#121713" stop-opacity=".24"/></radialGradient>
+    <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <!-- Landscape beyond the windshield -->
+  <rect width="1365" height="768" fill="url(#sky)"/>
+  <path d="M0 286 Q150 241 280 270 T554 256 T824 267 T1100 247 T1365 268V408H0Z" fill="#59674a"/>
+  <path d="M0 319 Q175 278 337 309 T645 289 T930 315 T1190 282 T1365 304V438H0Z" fill="#7e7d4e"/>
+  <path d="M0 354 Q230 331 420 351 T777 337 T1077 356 T1365 331V768H0Z" fill="url(#field)"/>
+  <path d="M0 370 Q190 341 420 355 Q247 477 102 768H0Z" fill="#92804b" opacity=".42"/>
+  <path d="M1365 366 Q1126 342 914 355 Q1094 482 1266 768H1365Z" fill="#97804a" opacity=".34"/>
+  <g fill="none" stroke="#c4a260" stroke-opacity=".38" stroke-width="3">
+    <path d="M682 354 Q553 485 266 768"/><path d="M682 354 Q601 492 462 768"/><path d="M682 354 Q650 503 630 768"/><path d="M682 354 Q716 505 797 768"/><path d="M682 354 Q796 486 978 768"/><path d="M682 354 Q874 461 1184 768"/>
+  </g>
+  <g fill="none" stroke="#1d2118" stroke-opacity=".5" stroke-width="5">
+    <path d="M681 355 Q492 474 114 768"/><path d="M681 355 Q582 489 352 768"/><path d="M681 355 Q684 493 684 768"/><path d="M681 355 Q773 488 1037 768"/><path d="M681 355 Q887 470 1320 768"/>
+  </g>
+  <!-- Small tractor at the field edge -->
+  <g transform="translate(705 334) scale(.55)" fill="#172519" stroke="#10170f" stroke-width="7">
+    <circle cx="-34" cy="31" r="24"/><circle cx="32" cy="36" r="18"/><path d="M-52 5h77l19 20h-35l-11-20h-20v30h-30z"/><path d="M-12 -28h36v36h-47v-28z" fill="#416141"/><path d="M-12 -28h36v7h-36z" fill="#bac4a4" stroke="none"/><path d="M26 5h37v8h-37z"/><path d="M62 12h65v5H62z"/>
+  </g>
+  <!-- Windshield reflections -->
+  <path d="M162 111 Q264 88 362 98 L160 319 Q132 333 106 329Z" fill="#fff" opacity=".045"/>
+  <rect width="1365" height="768" fill="url(#glass)"/>
+  <!-- Cab roof and windshield frame -->
+  <path d="M0 0H1365V84Q1172 54 1002 58H339Q152 52 0 84Z" fill="url(#roof)"/>
+  <path d="M0 70Q135 51 232 62L174 768H0Z" fill="url(#pillar)"/>
+  <path d="M1365 57Q1261 46 1188 57L1243 768H1365Z" fill="url(#pillar)"/>
+  <path d="M172 70Q239 56 282 61L231 768H160Z" fill="#625a40" opacity=".38"/>
+  <path d="M1191 58Q1142 53 1104 59L1169 768H1246Z" fill="#b2a06d" opacity=".18"/>
+  <path d="M0 0H1365V38Q1170 19 1007 24H340Q162 19 0 43Z" fill="#070908" opacity=".72"/>
+  <g fill="#3e4036" opacity=".75"><rect x="550" y="24" width="150" height="14" rx="7"/><rect x="795" y="21" width="150" height="15" rx="7"/></g>
+  <!-- Side mirrors -->
+  <path d="M185 165h25v90h-25z" fill="#161914"/><path d="M185 169h83q16 0 16 15v52q0 15-16 15h-83z" fill="#3a4039" stroke="#101311" stroke-width="7"/>
+  <path d="M1181 142h25v90h-25z" fill="#161914"/><path d="M1081 144h101v97h-101q-15 0-15-15v-67q0-15 15-15" fill="#3a4039" stroke="#101311" stroke-width="7"/>
+  <!-- Dashboard and hood -->
+  <path d="M0 630Q200 582 413 612Q674 650 931 610Q1161 574 1365 625V768H0Z" fill="url(#dash)"/>
+  <path d="M0 635Q214 591 394 621M956 619Q1170 585 1365 633" fill="none" stroke="#8d805a" stroke-opacity=".48" stroke-width="8"/>
+  <path d="M0 688Q219 647 367 680L337 768H0Z" fill="#11140f"/><path d="M1113 677Q1231 648 1365 686V768H1134Z" fill="#11140f"/>
+  <g fill="#758068" opacity=".55"><circle cx="81" cy="682" r="4"/><circle cx="103" cy="679" r="4"/><circle cx="125" cy="676" r="4"/><circle cx="1275" cy="675" r="4"/></g>
+  <!-- Physical steering wheel -->
+  <ellipse cx="687" cy="683" rx="147" ry="24" fill="#000" opacity=".55" filter="url(#shadow)"/>
+  <circle cx="687" cy="648" r="113" fill="none" stroke="#070908" stroke-width="24"/>
+  <circle cx="687" cy="648" r="113" fill="none" stroke="#4c5146" stroke-opacity=".7" stroke-width="5"/>
+  <path d="M676 647L613 566M698 647L758 565M685 667L684 754" stroke="#111410" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="687" cy="648" r="37" fill="url(#wheel)" stroke="#090b09" stroke-width="8"/>
+  <circle cx="687" cy="648" r="22" fill="#48613b" stroke="#83945a" stroke-width="2"/>
+  <path d="M687 635l5 10h10l-8 6 3 10-10-6-9 6 3-10-8-6h10z" fill="#cadc8a" opacity=".82"/>
+  <!-- Right-hand joystick -->
+  <path d="M1059 696q53-21 112 0l18 72h-143z" fill="#090b09" stroke="#3c4035" stroke-width="7"/>
+  <path d="M1122 682l20-112" stroke="#10130f" stroke-width="20" stroke-linecap="round"/>
+  <path d="M1119 574q-19-4-21-22l-3-34q0-13 15-17l34-5q17-2 20 15l5 30q2 17-13 22z" fill="#22251e" stroke="#070908" stroke-width="8"/>
+  <circle cx="1116" cy="530" r="7" fill="#91b34b"/><circle cx="1147" cy="526" r="6" fill="#dbad48"/><circle cx="1134" cy="547" r="6" fill="#809b4e"/>
+</svg>

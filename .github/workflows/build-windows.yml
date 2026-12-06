@@ -1,0 +1,53 @@
+name: Compilar y publicar LokyControl
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch: {}
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+
+      - name: Instalar dependencias
+        run: pip install pyinstaller vgamepad
+
+      - name: Compilar LokyControl.exe
+        run: .\packaging\build-windows.bat
+        shell: cmd
+
+      - name: Instalar Inno Setup
+        run: choco install innosetup -y --no-progress
+        shell: cmd
+
+      - name: Leer versión de app-meta.json
+        id: ver
+        shell: pwsh
+        run: |
+          $v = (Get-Content app\app-meta.json | ConvertFrom-Json).version
+          echo "v=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Crear instalador
+        run: iscc /DAppVersion=${{ steps.ver.outputs.v }} packaging\installer.iss
+        shell: cmd
+
+      - name: Calcular SHA-256
+        shell: pwsh
+        run: |
+          $hash = Get-FileHash "dist-installer\LokyControl-Setup-${{ steps.ver.outputs.v }}.exe" -Algorithm SHA256
+          "$($hash.Hash)  LokyControl-Setup-${{ steps.ver.outputs.v }}.exe" | Out-File -Encoding ascii dist-installer\SHA256.txt
+
+      - name: Publicar en GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist-installer/LokyControl-Setup-${{ steps.ver.outputs.v }}.exe
+            dist-installer/SHA256.txt
+          name: Loky Control v${{ steps.ver.outputs.v }}
+          body: Instalador de Windows para Loky Control. Descarga `LokyControl-Setup-${{ steps.ver.outputs.v }}.exe` y ejecútalo. Beta gratuita.
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
