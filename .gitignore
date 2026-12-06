@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+app/.loky-token
+app/data/
+*.spec
+app/dist/
+app/build/
+dist-installer/
