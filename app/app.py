@@ -202,6 +202,17 @@ DEFAULT_KEYS = {
 }
 # Teclas reales por defecto de American Truck Simulator, para precargar el perfil "Camión (ATS)".
 # Solo se listan las acciones donde ATS usa una tecla distinta a la de DEFAULT_KEYS.
+CAMERA_LOOK_KEYS = {"left": "ArrowLeft", "right": "ArrowRight", "up": "ArrowUp", "down": "ArrowDown"}
+# American Truck Simulator usa las flechas como teclas alternas de conducción (acelerar/frenar/girar),
+# así que la vista libre del "ojo" chocaría con el volante. Usamos las teclas de vista del numpad que
+# ATS ya trae libres para mirar alrededor (no las usa ningún botón del perfil truck_ats).
+VEHICLE_CAMERA_LOOK_KEYS = {
+    "truck_ats": {"left": "Numpad4", "right": "Numpad6", "up": "Numpad8", "down": "Numpad2"},
+}
+# Vehículos donde el volante en pantalla NO debe mandar al mando virtual (XInput), aunque haya vgamepad
+# disponible: ATS exige elegir "Solo teclado" o "Teclado + Mando", y mezclar ambos a la vez rompe el
+# autocentrado del volante. Para estos perfiles el volante siempre simula las teclas steerLeft/steerRight.
+KEYBOARD_ONLY_STEERING_VEHICLES = {"truck_ats"}
 VEHICLE_DEFAULT_KEYS = {
     "truck_ats": {
         "gearUp": "Shift", "gearDown": "Ctrl", "engine": "E",
@@ -1561,11 +1572,13 @@ class Handler(BaseHTTPRequestHandler):
                             y = max(-1.0, min(1.0, float(msg.get("y", 0))))
                         except (TypeError, ValueError):
                             continue
+                        with CONFIG_LOCK:
+                            look_keys = VEHICLE_CAMERA_LOOK_KEYS.get(find_profile(profile_id)["vehicle"], CAMERA_LOOK_KEYS)
                         wanted = set()
-                        if x <= -0.18: wanted.add("ArrowLeft")
-                        elif x >= 0.18: wanted.add("ArrowRight")
-                        if y >= 0.18: wanted.add("ArrowUp")
-                        elif y <= -0.18: wanted.add("ArrowDown")
+                        if x <= -0.18: wanted.add(look_keys["left"])
+                        elif x >= 0.18: wanted.add(look_keys["right"])
+                        if y >= 0.18: wanted.add(look_keys["up"])
+                        elif y <= -0.18: wanted.add(look_keys["down"])
                         for camera_key in camera_held - wanted:
                             if camera_key not in held.values():
                                 try: key_up(camera_key)
@@ -1674,7 +1687,8 @@ class Handler(BaseHTTPRequestHandler):
                                     value = 0.0
                                 steering_keys = selected_profile["keys"]
                                 steering_visible = selected_profile["visible"]
-                            if _GAMEPAD is not None:
+                                steering_vehicle = selected_profile["vehicle"]
+                            if _GAMEPAD is not None and steering_vehicle not in KEYBOARD_ONLY_STEERING_VEHICLES:
                                 try: set_steering_axis(value)
                                 except Exception as exc: print(f"[DIRECCIÓN] {exc}")
                             else:
