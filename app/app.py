@@ -107,7 +107,7 @@ try:
 except (OSError, ValueError):
     TOKEN = _new_token()
 
-VEHICLE_TYPES = {"tractor": "Tractor", "harvester": "Cosechadora", "truck": "Camión", "seeder": "Sembradora / Implemento", "trailer": "Remolque / Tolva", "excavator": "Excavadora", "controller": "Mando virtual", "custom": "Personalizado"}
+VEHICLE_TYPES = {"tractor": "Tractor", "harvester": "Cosechadora", "truck": "Camión", "truck_ats": "Camión (American Truck Simulator)", "seeder": "Sembradora / Implemento", "trailer": "Remolque / Tolva", "excavator": "Excavadora", "controller": "Mando virtual", "custom": "Personalizado"}
 ACTIONS = {
     "steerLeft": ("Girar a la izquierda", "hold", "Dirección"),
     "steerRight": ("Girar a la derecha", "hold", "Dirección"),
@@ -150,6 +150,9 @@ ACTIONS = {
     "radioNext": ("Radio: siguiente emisora", "tap", "Juego y ayuda"),
     "radioPrev": ("Radio: emisora anterior", "tap", "Juego y ayuda"),
     "help": ("Ayuda de controles (F1)", "tap", "Juego y ayuda"),
+    "parkingBrake": ("Freno de estacionamiento", "tap", "Conducción"),
+    "engineBrake": ("Freno de motor / retardador", "tap", "Conducción"),
+    "wipers": ("Limpiaparabrisas", "tap", "Luces y señales"),
 }
 KEYS = {
     **{chr(n): n for n in range(ord("A"), ord("Z") + 1)},
@@ -159,6 +162,7 @@ KEYS = {
     "ArrowLeft": 0x25, "ArrowRight": 0x27, "Comma": 0xBC,
     "Period": 0xBE, "Minus": 0xBD, "Equal": 0xBB, "Home": 0x24,
     "Numpad1": 0x61, "Numpad2": 0x62, "Numpad3": 0x63, "Numpad4": 0x64, "Numpad5": 0x65, "Numpad6": 0x66, "NumpadAdd": 0x6B, "NumpadSubtract": 0x6D,
+    "BracketLeft": 0xDB, "BracketRight": 0xDD,
     **{f"F{n}": 0x70 + n - 1 for n in range(1, 13)},
 }
 # Combinaciones de teclas que FS25 usa por defecto (se pulsan y se sueltan juntas).
@@ -194,6 +198,19 @@ DEFAULT_KEYS = {
     "foldTool": "X", "allToolsLower": "Ctrl+V", "allToolsOn": "Ctrl+B", "allToolsFold": "Ctrl+X",
     "unload": "I", "unloadGround": "Ctrl+I", "pipe": "O", "tipSide": "U", "cover": "N",
     "minimap": "9", "radioToggle": "5", "radioNext": "6", "radioPrev": "4", "help": "F1",
+    "parkingBrake": "Space", "engineBrake": "B", "wipers": "P",
+}
+# Teclas reales por defecto de American Truck Simulator, para precargar el perfil "Camión (ATS)".
+# Solo se listan las acciones donde ATS usa una tecla distinta a la de DEFAULT_KEYS.
+VEHICLE_DEFAULT_KEYS = {
+    "truck_ats": {
+        "gearUp": "Shift", "gearDown": "Ctrl", "engine": "E",
+        "parkingBrake": "Space", "engineBrake": "B",
+        "horn": "H", "light": "L", "highBeam": "K",
+        "indicatorLeft": "BracketLeft", "indicatorRight": "BracketRight",
+        "hazard": "F", "wipers": "P", "cruise": "C", "attach": "T",
+        "cameraSwitch": "9", "minimap": "M", "radioToggle": "R",
+    },
 }
 FS_KEY_NAMES = {
     "key_space": "Space", "key_return": "Enter", "key_escape": "Escape",
@@ -343,6 +360,7 @@ DEFAULT_VISIBLE = {
     "seeder": _CORE_ACTIONS + _COMMON_EXTRA + ["foldTool", "allToolsLower", "allToolsOn", "allToolsFold"],
     "trailer": _CORE_ACTIONS + _COMMON_EXTRA + ["unload", "unloadGround", "tipSide", "cover", "pipe"],
     "truck": ["steerLeft", "steerRight", "accelerate", "brake", "handbrake", "gearUp", "gearDown", "engine", "horn", "light", "highBeam", "beacon", "indicatorLeft", "indicatorRight", "hazard", "workLightFront", "workLightBack", "cruise", "attach", "enterExit", "nextVehicle", "cameraSwitch", "unload", "tipSide", "cover", "radioToggle", "radioNext"],
+    "truck_ats": ["steerLeft", "steerRight", "accelerate", "brake", "gearUp", "gearDown", "engine", "parkingBrake", "engineBrake", "horn", "light", "highBeam", "indicatorLeft", "indicatorRight", "hazard", "wipers", "cruise", "attach", "cameraSwitch", "minimap", "radioToggle"],
     "excavator": ["stickLeft", "stickRight", "trackLeft", "trackRight", "engine", "horn", "light", "beacon", "toolLower", "toolRaise", "attach", "workLightFront", "enterExit", "nextVehicle", "cameraSwitch"],
     "controller": ["padStick", "padStickRight", "dpadUp", "dpadDown", "dpadLeft", "dpadRight", "padA", "padB", "padX", "padY", "padLB", "padRB", "padStart", "padBack", "padL3", "padR3"],
     "custom": _CORE_ACTIONS + _COMMON_EXTRA + ["foldTool", "allToolsLower"],
@@ -369,6 +387,7 @@ def _clean_layout(layout):
 def _profile(profile_id, name, vehicle, keys=None, visible=None, layout=None):
     vehicle = vehicle if vehicle in VEHICLE_TYPES else "custom"
     clean_keys = {action: DEFAULT_KEYS[action] for action in ACTIONS}
+    clean_keys.update(VEHICLE_DEFAULT_KEYS.get(vehicle, {}))
     if isinstance(keys, dict):
         for action, key in keys.items():
             if action in ACTIONS and is_valid_key(key):
@@ -420,6 +439,7 @@ def _migrate_default_keys(profiles):
     for profile in profiles:
         if profile["vehicle"] != "controller":
             profile["keys"] = {action: DEFAULT_KEYS[action] for action in ACTIONS}
+            profile["keys"].update(VEHICLE_DEFAULT_KEYS.get(profile["vehicle"], {}))
 
 
 def default_config():
@@ -1272,7 +1292,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._json(check_for_update(force=self._query(parsed, "force") == "1"))
         if parsed.path == "/api/config":
             with CONFIG_LOCK:
-                payload = {"vehicle_types": VEHICLE_TYPES, "actions": {a: {"label": v[0], "mode": v[1], "group": v[2]} for a, v in ACTIONS.items()}, "virtual_buttons": {a: {"label": v[0], "glyph": v[1], "group": v[3]} for a, v in PAD_BUTTONS.items()}, "keys": list(KEYS) + CHORD_KEYS, "default_visible": DEFAULT_VISIBLE, "default_keys": DEFAULT_KEYS, "profiles": CONFIG["profiles"], "analog_pedals": _GAMEPAD is not None, "virtual_gamepad": _GAMEPAD is not None, "analog_error": ANALOG_ERROR, "background": background_snapshot(), "rev": CONFIG_REV, "version": APP_VERSION, "frozen": IS_FROZEN}
+                payload = {"vehicle_types": VEHICLE_TYPES, "actions": {a: {"label": v[0], "mode": v[1], "group": v[2]} for a, v in ACTIONS.items()}, "virtual_buttons": {a: {"label": v[0], "glyph": v[1], "group": v[3]} for a, v in PAD_BUTTONS.items()}, "keys": list(KEYS) + CHORD_KEYS, "default_visible": DEFAULT_VISIBLE, "default_keys": DEFAULT_KEYS, "vehicle_default_keys": VEHICLE_DEFAULT_KEYS, "profiles": CONFIG["profiles"], "analog_pedals": _GAMEPAD is not None, "virtual_gamepad": _GAMEPAD is not None, "analog_error": ANALOG_ERROR, "background": background_snapshot(), "rev": CONFIG_REV, "version": APP_VERSION, "frozen": IS_FROZEN}
             return self.send_bytes(json.dumps(payload, ensure_ascii=False).encode(), "application/json; charset=utf-8")
         if parsed.path == "/api/rev":
             return self.send_bytes(json.dumps({"rev": CONFIG_REV}).encode(), "application/json")
